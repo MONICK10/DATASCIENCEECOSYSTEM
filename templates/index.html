@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Based Crop & Tomato Disease Detection - Monick</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    /* ---------- Base Styles ---------- */
+body {
+  background: #f2f2f2;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+header {
+  background: linear-gradient(90deg, #1b5e20, #43a047);
+  color: white;
+  text-align: center;
+  padding: 20px 10px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+}
+
+header p {
+  margin: 5px 0 0 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* ---------- Main Split Layout ---------- */
+main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.split {
+  flex: 1;
+  padding: 30px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.left {
+  background: #ffffff;
+  border-right: 2px solid #ddd;
+}
+
+.right {
+  background: #fafafa;
+}
+
+/* ---------- Container ---------- */
+.container {
+  max-width: 400px;
+  background: #fff;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #ccc;
+  text-align: center;
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* ---------- Form ---------- */
+label {
+  display: block;
+  text-align: left;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+}
+
+button {
+  background: #2e7d32;
+  color: white;
+  padding: 10px 20px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+button:hover {
+  background: #1b5e20;
+}
+
+/* ---------- Results ---------- */
+#result, #diseaseResult {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 5px;
+  background: #e8ffe8;
+  border: 1px solid #b6e6b6;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  padding: 10px;
+  background: #1b5e20;
+  color: #fff;
+  font-size: 0.9rem;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.15);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  main {
+    flex-direction: column;
+  }
+  .split {
+    border: none;
+    padding: 20px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <h1>AI-Based Crop Recommendation and Tomato Disease Detection System</h1>
+    <p>Developed by <strong>Monick S</strong> (URK23CS1167)</p>
+  </header>
+
+  <main>
+    <!-- LEFT SIDE: Crop Prediction -->
+    <div class="split left">
+      <div class="container">
+        <h2>🌾 CROP PREDICTION</h2>
+        <form id="cropForm">
+          <label>Nitrogen (N):</label><input type="number" id="N" required />
+          <label>Phosphorus (P):</label><input type="number" id="P" required />
+          <label>Potassium (K):</label><input type="number" id="K" required />
+          <label>Temperature (°C):</label><input type="number" id="temperature" step="0.1" required />
+          <label>Humidity (%):</label><input type="number" id="humidity" step="0.1" required />
+          <label>pH value:</label><input type="number" id="ph" step="0.1" required />
+          <label>Rainfall (mm):</label><input type="number" id="rainfall" step="0.1" required />
+          <button type="submit">Predict Crop</button>
+        </form>
+        <div id="result" class="hidden"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: Tomato Disease Detection -->
+    <div class="split right">
+      <div class="container">
+        <h2>🍅 TOMATO DISEASE DETECTION</h2>
+        <form id="diseaseForm" enctype="multipart/form-data">
+          <label>Upload Tomato Leaf Image:</label>
+          <input type="file" id="tomatoImage" accept="image/*" required />
+          <button type="submit">Detect Disease</button>
+        </form>
+        <div id="diseaseResult" class="hidden"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 AI Agriculture Project | Powered by Flask + ML Model</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
